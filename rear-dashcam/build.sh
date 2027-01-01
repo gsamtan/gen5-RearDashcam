@@ -17,7 +17,7 @@ javac -source 8 -target 8 -Xlint:-options -bootclasspath "$ANDROID_JAR" -cp "$W/
 # DASHCAM_APP_KEY (a PKCS12 keystore, password "dashcam"), or a new key each build.
 VER=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$OUT/mod.json")
 cp -R "$S/../player" "$W/player"
-(cd "$W/player" && sh ./gradlew -q --no-daemon :app:assembleRelease -PdashcamVersion="$VER")
+(cd "$W/player" && sh ./gradlew -q --no-daemon :app:assembleRelease -PdashcamVersion="${VER%%-*}")
 K=${DASHCAM_APP_KEY:-$W/app.p12}
 [ -f "$K" ] || keytool -genkeypair -keystore "$K" -storetype pkcs12 -storepass dashcam -keypass dashcam \
     -alias dashcam -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Rear Dashcam HMG-API port" > /dev/null 2>&1

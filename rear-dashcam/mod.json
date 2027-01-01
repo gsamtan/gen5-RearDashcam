@@ -1,7 +1,7 @@
 {
   "id": "rear-dashcam",
   "name": "Rear Dashcam",
-  "version": "0.2.0",
+  "version": "0.2.0-beta.1",
   "hmgapi": ">=2.0.0-beta.1",
   "authors": [
     "KramerTech (Rear Dashcam)",
