@@ -11,3 +11,31 @@ jobs:
     uses: Open-HMG/HMG-API/.github/workflows/mod.yml@65c2af83ec0962793dea0631ca68b34dcb451b6b
     with:
       ndk: "25.2.9519653"
+  check:
+    # The package is whole: HMG-API's build skips a mod's build step that isn't executable, with only a warning.
+    needs: mod
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: What's in the package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n mod-test-packages -D a
+          Z=$(find a -name 'rear-dashcam-*.zip'); sha256sum "$Z"; unzip -l "$Z"; unzip -q "$Z" -d m; cd m
+          for f in mod.json settings.json LICENSE dashcam.jar libdashcam.so dashcam-overlay app/Dashcam.apk \
+              svc/recorder.sh svc/overlay.sh svc/watchdog.sh; do [ -s "$f" ] || { echo "::error::no $f"; exit 1; }; done
+          file dashcam-overlay libdashcam.so
+          file dashcam-overlay | grep -q 'ELF 32-bit LSB.*ARM' && file libdashcam.so | grep -q 'ELF 32-bit LSB.*ARM'
+          unzip -l dashcam.jar | grep -q classes.dex
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --min-sdk-version 19 --max-sdk-version 19 app/Dashcam.apk && echo "signature ok for Android 4.4"
+          "$BT/aapt2" dump badging app/Dashcam.apk > ../badging; grep -E "^package|sdkVersion|minSdk|launchable" ../badging
+          P=$(python3 -c 'import json; print(json.load(open("mod.json"))["apps"][0]["package"])')
+          grep -q "^package: name='$P'" ../badging
+          "$BT/aapt2" dump resources app/Dashcam.apk | grep -q 'drawable/status_recording' && echo "red dot picture is in"
+          unzip -p app/Dashcam.apk 'classes*.dex' > ../dex
+          for s in OMX.TCC.avcdec /data/hmgapi/run/rear-dashcam/recorder; do grep -qa "$s" ../dex && echo "app has $s"; done
