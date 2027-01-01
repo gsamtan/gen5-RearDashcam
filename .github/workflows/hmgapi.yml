@@ -1,0 +1,13 @@
+# Builds the mod. The package is the run's "mod-test-packages" artifact, signed with a throwaway key.
+name: HMG-API mod
+on:
+  push:
+    branches: [hmg-api-port]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mod:
+    uses: Open-HMG/HMG-API/.github/workflows/mod.yml@65c2af83ec0962793dea0631ca68b34dcb451b6b
+    with:
+      ndk: "25.2.9519653"

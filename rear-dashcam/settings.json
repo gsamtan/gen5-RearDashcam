@@ -1,0 +1,13 @@
+{"schema": 2, "settings": [
+  {"key": "hide_guide_lines", "type": "toggle", "title": "Keep the guide lines out of recordings", "default": true,
+   "scope": "global", "applies": "restart", "ui": true,
+   "description": "Turns the parking guide lines off while recording, and back on for reverse."},
+  {"key": "save_button", "type": "toggle", "title": "Save a clip with the mute button", "default": true,
+   "scope": "global", "applies": "restart", "ui": true,
+   "description": "Press mute on the steering wheel four times quickly. Saved clips are never deleted to make room."},
+  {"key": "save_seconds", "type": "number", "title": "Seconds to save", "default": 120, "min": 60, "max": 600,
+   "scope": "global", "applies": "restart", "ui": true},
+  {"key": "min_free_percent", "type": "number", "title": "Keep this much of the drive free (%)", "default": 5, "min": 5, "max": 50,
+   "scope": "global", "applies": "restart", "ui": true,
+   "description": "The oldest recordings are deleted to keep it free."}
+]}

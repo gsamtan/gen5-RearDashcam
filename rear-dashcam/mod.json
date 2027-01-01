@@ -1,0 +1,75 @@
+{
+  "id": "rear-dashcam",
+  "name": "Rear Dashcam",
+  "version": "0.2.0",
+  "hmgapi": ">=2.0.0-beta.1",
+  "authors": [
+    "KramerTech (Rear Dashcam)",
+    "HMG-API port"
+  ],
+  "license": "MIT",
+  "description": "EXPERIMENTAL, not yet tested on a car. Records the backup camera to a USB drive while the car is on, with an app to watch the recordings in Park. Only for cars with a plain backup camera (Ioniq 5 SE and SEL), not the 360 view. Gives the camera back to the car in reverse. Test it parked before you rely on your backup camera.",
+  "system": {
+    "platform": [
+      "tcc803x"
+    ],
+    "model": [
+      "NEEV",
+      "NEEV23",
+      "NEEV23SE"
+    ],
+    "region": [
+      "USA",
+      "CAN"
+    ]
+  },
+  "apps": [
+    {
+      "apk": "app/Dashcam.apk",
+      "package": "dev.skramer.dashcam.player.hmgapi"
+    }
+  ],
+  "provides": {
+    "launcher": [
+      {
+        "package": "dev.skramer.dashcam.player.hmgapi",
+        "class": "dev.skramer.dashcam.player.MainActivity"
+      }
+    ]
+  },
+  "services": [
+    {
+      "name": "overlay",
+      "script": "svc/overlay.sh",
+      "user": "root",
+      "start": "android",
+      "restart": true,
+      "priority": "normal"
+    },
+    {
+      "name": "recorder",
+      "script": "svc/recorder.sh",
+      "user": "root",
+      "start": "android",
+      "restart": true,
+      "priority": "normal"
+    },
+    {
+      "name": "watchdog",
+      "script": "svc/watchdog.sh",
+      "user": "root",
+      "start": "android",
+      "restart": true,
+      "priority": "normal"
+    }
+  ],
+  "usb": [
+    "Dashcam"
+  ],
+  "vehicle": {
+    "commands": [
+      "rear_camera",
+      "guide_lines"
+    ]
+  }
+}
